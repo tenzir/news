@@ -28,5 +28,11 @@ Before changing actions, workflows, scripts, credentials, environments, or
 notification behavior, read the [CI maintainer guide](.github/README.md). Treat
 it as the source of truth for CI architecture and operations.
 
+When you change `.github/actions/sync/action.yaml` or the code it invokes,
+remind the maintainer to run `gh actions-lock --relock` in every repository that
+locks the action, currently `tenzir/mono`. Those repositories pin the action in a lockfile and keep
+running the old commit until they relock. See
+[Update the composite action](.github/README.md#update-the-composite-action).
+
 Markdown files under `.github/workflows/` can be executable GitHub Agentic
 Workflow sources. Do not move or rename them as documentation files.

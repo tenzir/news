@@ -106,6 +106,39 @@ different names:
 For an initial import, set `skip_notifications: true`. Remove it after the
 first synchronization.
 
+### Update the composite action
+
+Source repositories that use [workflow dependency
+lockfiles](https://docs.github.com/en/actions/how-tos/secure-your-work/lock-workflow-dependencies)
+pin `actions/sync` to a commit in `.github/workflows/actions.lock`, so they keep
+running the old action until they relock. Changes to
+[`actions/sync/action.yaml`](actions/sync/action.yaml) therefore do not reach
+them on their own.
+
+Currently, [`tenzir/mono`](https://github.com/tenzir/mono) is the only source
+repository with a lockfile. Check the other source repositories for an
+`actions.lock` before you rely on this list, because they may have adopted
+lockfiles since.
+
+After you change the action, or the code it invokes, tell every source
+repository to refresh its lock:
+
+```sh
+gh actions-lock --relock
+```
+
+Run this in each repository that locks the action, review the lockfile diff, and
+commit it. Do not edit the lockfile by hand.
+
+This applies in particular when you:
+
+- add, rename, or remove an input of the action,
+- change which workflow or arguments the action dispatches, or
+- change `workflows/sync.yaml` in a way that depends on a changed action.
+
+A change to `workflows/sync.yaml` alone takes effect immediately, because the
+action dispatches that workflow on `main`.
+
 ### Synchronize module changelogs
 
 For a repository with module changelogs, add each module path to the source
