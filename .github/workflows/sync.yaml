@@ -81,7 +81,7 @@ jobs:
         run: |
           case "$TARGET" in
             library)
-              entry="$DISCORD_LIBRARY_WEBHOOK"
+              entry=""  # Announce package releases only.
               release="$DISCORD_LIBRARY_WEBHOOK"
               ;;
             *)

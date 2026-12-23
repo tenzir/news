@@ -244,13 +244,12 @@ Configure these optional repository secrets:
 | --- | --- |
 | `DISCORD_CHANGELOG_WEBHOOK` | Notifies about new unreleased entries. |
 | `DISCORD_RELEASE_WEBHOOK` | Notifies about new top-level releases. |
-| `DISCORD_LIBRARY_WEBHOOK` | Notifies about new entries and releases of `library` packages. |
+| `DISCORD_LIBRARY_WEBHOOK` | Announces new `library` package releases. |
 
 The workflow selects webhooks by target directory, so callers can't choose a
-channel. The `library` target notifies only `DISCORD_LIBRARY_WEBHOOK`, never
-the project webhooks. Package entry titles link to the entry in the source
-repository at the synchronized commit, because the website shows released
-package notes only. Package release buttons link to the package page on
+channel. The `library` target syncs unreleased entries silently and sends one
+message per new package release to `DISCORD_LIBRARY_WEBHOOK`. It never uses the
+project webhooks. Package release buttons link to the package page on
 `tenzir.com/product/library`, which lists the release notes.
 
 Both notification types use
